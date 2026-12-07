@@ -1,0 +1,16 @@
+# 依赖与构建缓存
+node_modules/
+.vite/
+
+# 试玩截图与日志（体积大，可随时重新生成）
+playtest-shots/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# 临时脚本
+scripts/tmp-*.mjs

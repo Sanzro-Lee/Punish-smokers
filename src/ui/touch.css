@@ -1,0 +1,126 @@
+/* 触屏控制层（虚拟摇杆 + 视角区 + 按钮）。
+   由 main.ts 在检测到触屏设备时创建；按钮位置全部在这里按横屏/竖屏分别布局。 */
+
+#touch-controls {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#touch-controls .tc-btn {
+  position: absolute;
+  min-width: 60px;
+  min-height: 60px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  background: rgba(10, 12, 16, 0.55);
+  color: #fff;
+  font: 700 14px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+#touch-controls .tc-btn.on {
+  background: rgba(255, 210, 63, 0.92);
+  color: #111;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+/* ---- 横屏（默认）---- */
+#touch-controls .tc-shutter {
+  right: max(18px, env(safe-area-inset-right));
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);
+  width: 78px;
+  height: 78px;
+  background: rgba(255, 59, 48, 0.78);
+}
+#touch-controls .tc-strike {
+  right: max(18px, env(safe-area-inset-right));
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 186px);
+  width: 70px;
+  height: 70px;
+  background: rgba(255, 210, 63, 0.88);
+  color: #111;
+}
+#touch-controls .tc-interact {
+  right: calc(max(18px, env(safe-area-inset-right)) + 86px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 150px);
+}
+#touch-controls .tc-confront {
+  right: calc(max(18px, env(safe-area-inset-right)) + 86px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 60px);
+}
+#touch-controls .tc-camera {
+  right: calc(max(18px, env(safe-area-inset-right)) + 168px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 100px);
+}
+#touch-controls .tc-crouch {
+  left: calc(max(24px, env(safe-area-inset-left)) + 150px);
+  bottom: max(28px, env(safe-area-inset-bottom));
+}
+#touch-controls .tc-run {
+  left: calc(max(24px, env(safe-area-inset-left)) + 150px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 100px);
+}
+#touch-controls .tc-pause {
+  right: max(14px, env(safe-area-inset-right));
+  top: calc(env(safe-area-inset-top, 0px) + 64px);
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* 对质/处决：「出击」移到右上，不压住底部面板 */
+#touch-controls.cine .tc-strike {
+  bottom: auto;
+  top: calc(env(safe-area-inset-top, 0px) + 120px);
+}
+
+/* ---- 竖屏：屏幕窄，按钮收紧成两列，摇杆缩小 ---- */
+@media (orientation: portrait) {
+  #touch-controls .tc-stick {
+    left: max(16px, env(safe-area-inset-left)) !important;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 22px) !important;
+    width: 112px !important;
+    height: 112px !important;
+  }
+  #touch-controls .tc-shutter {
+    right: max(14px, env(safe-area-inset-right));
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 118px);
+    width: 72px;
+    height: 72px;
+  }
+  #touch-controls .tc-strike {
+    right: max(14px, env(safe-area-inset-right));
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 202px);
+    width: 64px;
+    height: 64px;
+  }
+  #touch-controls .tc-interact {
+    right: calc(max(14px, env(safe-area-inset-right)) + 80px);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 152px);
+  }
+  #touch-controls .tc-confront {
+    right: calc(max(14px, env(safe-area-inset-right)) + 80px);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 78px);
+  }
+  #touch-controls .tc-camera {
+    right: calc(max(14px, env(safe-area-inset-right)) + 80px);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 226px);
+  }
+  #touch-controls .tc-crouch {
+    left: calc(max(16px, env(safe-area-inset-left)) + 124px);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+  }
+  #touch-controls .tc-run {
+    left: calc(max(16px, env(safe-area-inset-left)) + 124px);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);
+  }
+  #touch-controls.cine .tc-strike {
+    bottom: auto;
+    top: calc(env(safe-area-inset-top, 0px) + 150px);
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "smoker-buster",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "灭烟人：街头控烟执法模拟（Three.js 网页游戏）",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "playtest": "node scripts/playtest.mjs",
+    "test": "node scripts/test-all.mjs",
+    "test:fixes": "node scripts/verify-fixes.mjs",
+    "test:move": "node scripts/verify-move.mjs",
+    "test:round": "node scripts/verify-round.mjs",
+    "check:clip": "node scripts/check-clipping.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "playwright-core": "^1.65.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.12",
+    "vite-plugin-singlefile": "^2.3.0"
+  }
+}
